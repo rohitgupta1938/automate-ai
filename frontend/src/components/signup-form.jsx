@@ -7,6 +7,8 @@ import {
 } from "firebase/auth";
 import { auth, googleProvider } from "@/firebase";
 import { login } from "@/features/auth";
+import { useDispatch } from "react-redux";
+import { setUserData } from "@/redux/userSlice";
 import { Button } from "@/components/ui/button";
 import { FcGoogle } from "react-icons/fc";
 import {
@@ -26,6 +28,7 @@ import { Input } from "@/components/ui/input";
 
 export function SignupForm({ ...props }) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -76,6 +79,7 @@ export function SignupForm({ ...props }) {
       const user = await login(token);
 
       if (user) {
+        dispatch(setUserData(user));
         navigate("/"); // Redirect on success
       }
     } catch (err) {
@@ -103,6 +107,7 @@ export function SignupForm({ ...props }) {
       const token = await result.user.getIdToken();
       const user = await login(token);
       if (user) {
+        dispatch(setUserData(user));
         navigate("/");
         console.log("user created account")
       }

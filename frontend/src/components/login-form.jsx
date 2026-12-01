@@ -24,9 +24,12 @@ import {
 } from "firebase/auth";
 import { auth, googleProvider } from "@/firebase";
 import { login } from "@/features/auth";
+import { useDispatch } from "react-redux";
+import { setUserData } from "@/redux/userSlice";
 
 export function LoginForm({ className, ...props }) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -45,6 +48,7 @@ export function LoginForm({ className, ...props }) {
       const token = await result.user.getIdToken();
       const data = await login(token);
       if (data) {
+        dispatch(setUserData(data));
         navigate("/");
       }
     } catch (err) {
@@ -65,7 +69,6 @@ export function LoginForm({ className, ...props }) {
     }
   };
 
-  // Google Login
   const handleGoogleLogin = async () => {
     setError("");
     setMessage("");
@@ -74,6 +77,8 @@ export function LoginForm({ className, ...props }) {
       const result = await signInWithPopup(auth, googleProvider);
       const token = await result.user.getIdToken();
       const data = await login(token);
+      dispatch(setUserData(data));
+      console.log("check : ", data);
       if (data) {
         navigate("/");
       }
