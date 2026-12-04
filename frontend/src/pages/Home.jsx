@@ -63,7 +63,7 @@ function Home() {
               <DropdownMenuTrigger
                 className={`grid place-items-center ${iconBtn}`}
               >
-                <TextAlignJustify size={28} />
+                <TextAlignJustify size={23} />
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 className={`w-56 ${menuContent}`}
@@ -101,7 +101,7 @@ function Home() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 aria-label="Open profile menu"
-                className={`flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-white/10 ${iconBtn}`}
+                className={`flex size-7 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-white/10 ${iconBtn}`}
               >
                 {userData?.profilePicture ? (
                   <img

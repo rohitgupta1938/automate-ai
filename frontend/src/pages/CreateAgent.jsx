@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Layers,
   UserRound,
@@ -21,6 +21,7 @@ import { setUserData } from "@/redux/userSlice";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { createAgent } from "@/features/agent";
 
 const menuContent =
   "rounded-2xl border border-white/10 bg-[#1d2026]/95 p-1.5 text-zinc-100 shadow-2xl shadow-black/50 backdrop-blur-xl";
@@ -60,6 +61,8 @@ function CreateAgent() {
   const [knowledgeBase, setKnowledgeBase] = useState("");
   const [tools, setTools] = useState([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   const toggleTool = (tool) => {
     setTools((prevTools) => {
       if (prevTools.includes(tool)) {
@@ -81,6 +84,25 @@ function CreateAgent() {
     dispatch(setUserData(null));
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const data = await createAgent({
+        name,
+        instructions,
+        knowledgeBase,
+        tools,
+      });
+      console.log(data);
+      setLoading(false);
+      navigate("/agents")
+    } catch (error) {
+      console.log(error);
+      setError(error.response.data.message || "Unable to create Agent");
+      setLoading(false);
+    }
+  };
   return (
     <div className="relative min-h-screen bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,#2b2f3a_0%,#191b21_55%,#121317_100%)] text-white">
       <div
@@ -110,7 +132,7 @@ function CreateAgent() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 aria-label="Open profile menu"
-                className={`flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-white/10 ${iconBtn}`}
+                className={`flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-white/10 ${iconBtn}`}
               >
                 {userData?.profilePicture ? (
                   <img
@@ -237,7 +259,7 @@ function CreateAgent() {
                     <button
                       key={t.id}
                       type="button"
-                      onClick={() => toggleTool(t.id)}
+                      onClick={(e) => {e.preventDefault(); toggleTool(t.id)}}
                       className={`flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition ${
                         index !== 0 ? "border-t border-white/[0.08]" : ""
                       } ${
@@ -278,6 +300,7 @@ function CreateAgent() {
             )}
             <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
               <Button
+                onClick={() => navigate("/")}
                 type="button"
                 variant="ghost"
                 className="rounded-xl text-xs cursor-pointer text-zinc-400 hover:bg-white/10 hover:text-white"
@@ -285,10 +308,11 @@ function CreateAgent() {
                 Cancel
               </Button>
               <Button
+                onClick={handleSubmit}
                 type="submit"
                 className="h-10 rounded-xl bg-white px-5 cursor-pointer text-xs font-medium text-zinc-900 hover:bg-zinc-200"
               >
-                Create Agent
+                {loading? "Creating..." : "Create Agent"}
               </Button>
             </div>
           </form>

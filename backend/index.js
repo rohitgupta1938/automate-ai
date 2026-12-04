@@ -19,7 +19,7 @@ app.use(cors({
 app.use(cookieParser())
 
 app.use("/api/auth",authRoute);
-app.use("api/agent",agentRoute);
+app.use("/api/agent",agentRoute);
 
 app.listen(port,()=>{
     console.log("Server is started ",port);
