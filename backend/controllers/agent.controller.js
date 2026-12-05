@@ -36,7 +36,7 @@ export const getAgentById = async (req, res) => {
   try {
     const userId = req.user?._id;
     const agentId = req.params.id;
-    const agent = await Agent.findById({ agentId });
+    const agent = await Agent.findById(agentId );
     return res.status(200).json(agent);
   } catch (error) {
     return res.status(500).json({ message: "get agent by Id error", error });
@@ -46,7 +46,7 @@ export const getAgentById = async (req, res) => {
 export const deleteAgent = async (req, res) => {
   try {
     const agentId = req.params.id;
-    const agent = await Agent.findByIdAndDelete({ agentId });
+    const agent = await Agent.findByIdAndDelete(agentId);
     return res.status(200).json(agent);
   } catch (error) {
     return res.status(500).json({ message: "delete agent error", error });
